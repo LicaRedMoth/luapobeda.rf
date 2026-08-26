@@ -1,0 +1,12 @@
+name = "luapobeda"
+compatibility_date = "2026-08-26"
+
+# Проект без серверного кода: Cloudflare раздаёт только содержимое public/,
+# которое собирает build.lua из шаблонов в src/.
+[assets]
+directory = "./public"
+
+# /trivia.lhp — каталог с index.html внутри, чтобы сохранить оригинальный URL.
+# Задано явно, чтобы точка в имени не заставила Cloudflare считать путь файлом.
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"

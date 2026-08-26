@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang=ru>
+    <head>
+        <meta charset=utf-8>
+        <script src="/static/js/fengari-web.js" type="text/javascript"></script>
+        <title>Trivia</title>
+    </head>
+    <body>
+        <?lua
+        local i = require "inspect"
+        ?>
+        <?lua
+        local a = require("trivia_text")
+        for header, list in pairs(a) do
+            print("<h1>"..header.."</h1>")
+            print "<ul>"
+            for key, text in ipairs(list) do
+                print("<li>"..text.."</li>")
+            end
+            print "</ul>"
+        end
+        ?>
+    </body>
+</html>
